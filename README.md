@@ -19,10 +19,10 @@
  - Merge sort repeats the same steps: continue splitting the list in half until each piece has one stop, then merge the pieces back together
  - Every merge compares the front stop of each half and takes the one with the bigger crowd count
 
-*Algorithim Design*
-Input: one stop per line in the form 'Stop name, crowd count'
-Process: merge sort the stops by crowd count, highest first, recording every split and merge
-Output: each split/merge step, the final ranking, and the recommended stop for the extra shuttle 
+* Algorithm Design*
+- Input: one stop per line in the form 'Stop name, crowd count'
+- Process: merge sort the stops by crowd count, highest first, recording every split and merge
+- Output: each split/merge step, the final ranking, and the recommended stop for the extra shuttle 
 
 *Flowchart*
 <img width="275" height="400" alt="image" src="https://github.com/user-attachments/assets/5ade2fa2-0c84-4c01-841b-22eed211a53e" />
