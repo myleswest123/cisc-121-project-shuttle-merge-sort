@@ -25,6 +25,7 @@
 - Output: each split/merge step, the final ranking, and the recommended stop for the extra shuttle 
 
 *Flowchart*
+
 <img width="275" height="400" alt="image" src="https://github.com/user-attachments/assets/5ade2fa2-0c84-4c01-841b-22eed211a53e" />
 
 
