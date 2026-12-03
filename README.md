@@ -1,2 +1,14 @@
-# cisc-121-project-shuttle-merge-sort
-CISC 121 final project 
+# Shuttle Stop Crowd Ranking — Merge Sort Visualizer
+## Chosen Problem
+## Chosen Algorithm
+## Demo
+## Problem Breakdown & Computational Thinking
+### Decomposition
+### Pattern Recognition
+### Abstraction
+### Algorithm Design
+### Flowchart
+## Steps to Run (local)
+## Render Link
+## Testing
+## Author & Acknowledgment
