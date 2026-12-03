@@ -1,14 +1,11 @@
-# Shuttle Stop Crowd Ranking — Merge Sort Visualizer
-## Chosen Problem
-## Chosen Algorithm
-## Demo
+# Merge Sort — Shuttle Stop Crowd Ranking
+
+## Demo video/gif/screenshot of test
+
 ## Problem Breakdown & Computational Thinking
-### Decomposition
-### Pattern Recognition
-### Abstraction
-### Algorithm Design
-### Flowchart
-## Steps to Run (local)
+
+## Steps to Run
+
 ## Render Link
-## Testing
-## Author & Acknowledgment
+
+## Author & AI Acknowledgment
