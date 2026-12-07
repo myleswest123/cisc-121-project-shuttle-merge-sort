@@ -4,11 +4,14 @@ Shuttle Stop Crowd Ranking: given a list of campus shuttle stops and how many pe
 ## Chosen Algorithm
 Merge sort fits because:
 - It is stable, so stops with the same crowd count stay in the order they were entered
-- It always runs in O(n log n) regardless of how the input is orderd
+- It always runs in O(n log n) regardless of how the input is ordered
 - Its split and merge steps are easy to show one at a time
 
 The user will see:
 - Every split and merge step, along with the final ranking table
+
+Preconditions:
+- None, the data doesn't need to be sorted first. The app will check that every entry has a valid crowd count and a name, and if not, display an error message
 
 ## Demo video/gif/screenshot of test
 
@@ -16,7 +19,7 @@ The user will see:
 
 *Decomposition*
 1. Get the input (stop names and crowd counts)
-2. Split each line into the stop name and crowd number, and check if it is valid (no empty entries, unneeded spaces, or letters where numbers should go)
+2. Split each line into the stop name and crowd number, and check if it is valid (no empty entries, a missing comma, or letters where numbers should go)
 3. Merge sort the stops by crowd count
 4. Show each split and merge step
 5. Show the final ranking and recommended stop for the extra shuttle
@@ -45,5 +48,7 @@ The user will see:
 ## Steps to Run
 
 ## Render Link
+
+## Testing
 
 ## Author & AI Acknowledgment
