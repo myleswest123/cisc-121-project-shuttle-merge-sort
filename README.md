@@ -1,4 +1,13 @@
-# Merge Sort — Shuttle Stop Crowd Ranking
+## Chosen Problem
+Shuttle Stop Crowd Ranking: given a list of campus shuttle stops and how many people are waiting at each, rank the stops from most crowded to least crowded to decide where to send an extra shuttle. 
+
+## Chosen Algorithm
+Merge sort fits because:
+- It is stable, so stops with the same crowd count stay in the order they were entered
+- It always runs in O(n log n) regardless of how the input is orderd
+- Its split and merge steps are easy to show one at a time
+The user will see:
+- Every split and merge step, along with the final ranking table
 
 ## Demo video/gif/screenshot of test
 
@@ -12,8 +21,9 @@
 5. Show the final ranking and recommended stop for the extra shuttle
    
 *Abstraction*
-- The only important details from each stop are the crowd count and the name
-- The user will see the splits, merges, and final rankings but nothing else
+- The only important details from each stop are the name and crowd count
+- Shown to the user: each split, each merge, the final ranking, and the recommended stop
+- Hidden from the user: recursive calls, index variables, and how the input text is processed 
   
 *Pattern Recognition*
  - Merge sort repeats the same steps: continue splitting the list in half until each piece has one stop, then merge the pieces back together
@@ -22,7 +32,9 @@
 *Algorithm Design*
 - Input: one stop per line in the form 'Stop name, crowd count'
 - Process: merge sort the stops by crowd count, highest first, recording every split and merge
-- Output: each split/merge step, the final ranking, and the recommended stop for the extra shuttle 
+- Output: each split/merge step, the final ranking, and the recommended stop for the extra shuttle
+- Data structure: a list of tuples '(stop_name, crowd_count)', where the stop_name is a string and crowd_count is an integer
+- Graphical User Interface (GUI): a text box for inputs, a Sort button, a results table for final ranking, and a text box showing each step
 
 *Flowchart*
 
