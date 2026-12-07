@@ -6,6 +6,7 @@ Merge sort fits because:
 - It is stable, so stops with the same crowd count stay in the order they were entered
 - It always runs in O(n log n) regardless of how the input is orderd
 - Its split and merge steps are easy to show one at a time
+
 The user will see:
 - Every split and merge step, along with the final ranking table
 
