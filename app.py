@@ -1,8 +1,19 @@
 import gradio as gr
 import os
+import random
 
-# TODO: merge sort with step tracking goes here
-def merge(list_1, list_2): #Merge sort, this sorts the count by highest number 
+def stops_to_text(stops): #Turns a list of stops into readable text
+    text="[" #start with opening bracket
+    i=0
+    while i<len(stops): #go through each stop
+        text=text+stops[i][0]+ " " + str(stops[i][1]) #add the name and count 
+        if i < len(stops) -1: #if this isn't the last stop
+            text=text + ", " #add a comma between stops
+        i+=1
+    return text+ "]" #return the text and close the bracket
+                                    
+
+def merge(list_1, list_2, steps): #Merges two sorted lists into one with highest number first
     list_m=[] #creates an empty list
     i=0
     j=0
@@ -19,26 +30,100 @@ def merge(list_1, list_2): #Merge sort, this sorts the count by highest number
     while j<len(list_2):
         list_m.append(list_2[j]) #add any leftover stops from list_2 
         j+=1
+    steps.append("MERGE: " + stops_to_text(list_1) + " + " + stops_to_text(list_2) + " -> " + stops_to_text(list_m)) #record this merge for the display
     return list_m
 
-def merge_sort(stops):
+def merge_sort(stops,steps): #Splits the list in half, sorts each and then merges them 
     if len(stops)<2: #base case, 0 or 1 stops is already sorted
         return stops
     
     mid=len(stops)//2 #find the middle
     left=stops[:mid] #first half
     right=stops[mid:] #second half
+    steps.append("SPLIT: " + stops_to_text(stops) + " -> " + stops_to_text(left) + " and " + stops_to_text(right)) #record this split for the display
 
-    left=merge_sort(left) #sort the first half
-    right=merge_sort(right) #sort the second half
-    return merge(left,right) #merge the two sorted halves 
+    left=merge_sort(left,steps) #sort the first half
+    right=merge_sort(right,steps) #sort the second half
+    return merge(left,right,steps) #merge the two sorted halves 
+
+def read_stops(text): #Turns the users text into a list of (name,count) stops, or returns an error
+    stops=[] #list to hold the valid stops 
+    lines=text.split("\n") #cut the text into a list with one line per stop
+    i=0
+    while i<len(lines):
+        line=lines[i].strip() #get the current line and remove extra spaces
+        i+=1
+        if line =="":
+            continue #skip any blank line
+
+        parts=line.split(",")
+        if len(parts)!=2:
+            return "Error: each line must be in the format  stop name, crowd count" #The parts must have a length of 2 as there is one for the count and one for the name of the stop
+
+        name=parts[0].strip() #the stop name
+        count=parts[1].strip() #the crowd count
+        if name=="":
+            return "Error: a stop name is missing" 
+        if count.isdigit()==False: #the count must only have digits, no letters or negative signs 
+            return "Error: crowd counts must be a whole number that is zero or more"
+
+        stops.append((name,int(count))) #save the stop as (name,count)
+
+    if len(stops)==0:
+        return "Error: please enter at least one stop"
+    return stops 
+
+def run(text): #Runs when the user clicks sort
+    stops = read_stops(text) #check the input and turn it into a list of stops 
+    if type(stops) == str:     # an error message came back instead of a list
+        return stops, ""
+
+    steps = [] #empty list that will record every split and merge 
+    ranked = merge_sort(stops, steps) #sort the stops highest count first 
+
+    # Build the step-by-step output
+    output = ""
+    i = 0
+    while i < len(steps):
+        output = output + str(i + 1) + ". " + steps[i] + "\n"
+        i += 1
+
+    # Build the final ranking
+    output = output + "\nFINAL RANKING (most crowded first):\n"
+    i = 0
+    while i < len(ranked): #add each stop in ranked order 
+        output = output + str(i + 1) + ". " + ranked[i][0] + " - " + str(ranked[i][1]) + " people\n"
+        i += 1
+
+    answer = "Send the extra shuttle to " + ranked[0][0] + " (" + str(ranked[0][1]) + " people waiting)."
+    return answer, output
 
 
-# TODO: Gradio interface goes here
+def random_stops():
+    # Make a random list of stops so the app is not tied to one example
+    names = ["Union St", "Main St", "Princess St", "Division St",
+             "Brock St", "King St", "West Campus", "Stauffer Library"]
+    text = ""
+    i = 0
+    while i < len(names): #go through each stop name 
+        text = text + names[i] + ", " + str(random.randint(0, 60)) + "\n" #add the name to a random count from 0 to 60
+        i += 1
+    return text
+
+
 with gr.Blocks() as demo:
     gr.Markdown("# Shuttle Stop Crowd Ranking (Merge Sort)")
+    gr.Markdown("Enter one stop per line like `Union St, 42`, then click Sort. "
+                "The app shows every split and merge step and the final ranking.")
 
-demo.launch(
-    server_name="0.0.0.0",
-    server_port=int(os.environ.get("PORT", 7860))
-)
+    input_box = gr.Textbox(label="Stops (one per line)", lines=8, value=random_stops())
+    sort_button = gr.Button("Sort")
+    random_button = gr.Button("Random Stops")
+
+    answer_box = gr.Textbox(label="Recommendation")
+    steps_box = gr.Textbox(label="Merge Sort Steps and Final Ranking", lines=20)
+
+    sort_button.click(run, inputs=input_box, outputs=[answer_box, steps_box])
+    random_button.click(random_stops, outputs=input_box)
+
+demo.launch(server_name="0.0.0.0", server_port=int(os.environ.get("PORT", 7860)))
