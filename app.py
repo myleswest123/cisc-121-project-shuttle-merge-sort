@@ -127,7 +127,7 @@ def run(text):
     stops = read_stops(text) #check the input and turn it into a list of stops
     if type(stops) == str: #an error message came back instead of a list
         error_page = "<p style='color:#dc2626;font-family:sans-serif;font-size:16px'>" + html.escape(stops) + "</p>"
-        return stops, "", [error_page], gr.update(minimum=1, maximum=1, value=1), error_page, ""
+        return stops, "", [error_page], gr.update(minimum=1, maximum=2, value=1), error_page, ""
 
     steps = [] #empty list that will record every split and merge
     ranked = merge_sort(stops, steps) #sort the stops highest count first
@@ -165,7 +165,7 @@ def run(text):
     final_chart = final_chart + draw_bars(ranked[:1], GREEN, max_count) + draw_bars(ranked[1:], BLUE, max_count)
 
     answer = "Send the extra shuttle to " + ranked[0][0] + " (" + str(ranked[0][1]) + " people waiting)."
-    slider = gr.update(minimum=1, maximum=len(pages), value=1)
+    slider = gr.update(minimum=1, maximum=max(2,len(pages)), value=1)
     return answer, output, pages, slider, pages[0], final_chart
 
 
@@ -216,7 +216,7 @@ with gr.Blocks() as demo:
     final_chart = gr.HTML()
 
     pages = gr.State([])
-    step_slider = gr.Slider(minimum=1, maximum=1, value=1, step=1, label="Step (drag to move through the sort)")
+    step_slider = gr.Slider(minimum=1, maximum=2, value=1, step=1, label="Step (drag to move through the sort)")
     step_view = gr.HTML()
 
     steps_box = gr.Textbox(label="All steps as text", lines=12)
