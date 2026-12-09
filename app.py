@@ -1,6 +1,8 @@
 import gradio as gr
 import os
 import random
+import html
+import time 
 
 def stops_to_text(stops): #Turns a list of stops into readable text
     text="[" #start with opening bracket
@@ -30,7 +32,7 @@ def merge(list_1, list_2, steps): #Merges two sorted lists into one with highest
     while j<len(list_2):
         list_m.append(list_2[j]) #add any leftover stops from list_2 
         j+=1
-    steps.append("MERGE: " + stops_to_text(list_1) + " + " + stops_to_text(list_2) + " -> " + stops_to_text(list_m)) #record this merge for the display
+    steps.append(["MERGE", list_1, list_2, list_m]) #record this merge for the display
     return list_m
 
 def merge_sort(stops,steps): #Splits the list in half, sorts each and then merges them 
@@ -40,7 +42,7 @@ def merge_sort(stops,steps): #Splits the list in half, sorts each and then merge
     mid=len(stops)//2 #find the middle
     left=stops[:mid] #first half
     right=stops[mid:] #second half
-    steps.append("SPLIT: " + stops_to_text(stops) + " -> " + stops_to_text(left) + " and " + stops_to_text(right)) #record this split for the display
+    steps.append(["SPLIT", stops, left, right]) #record this split for the display
 
     left=merge_sort(left,steps) #sort the first half
     right=merge_sort(right,steps) #sort the second half
