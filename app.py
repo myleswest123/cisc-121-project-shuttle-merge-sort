@@ -113,17 +113,33 @@ def random_stops():
 
 with gr.Blocks() as demo:
     gr.Markdown("# Shuttle Stop Crowd Ranking (Merge Sort)")
-    gr.Markdown("Enter one stop per line like `Union St, 42`, then click Sort. "
-                "The app shows every split and merge step and the final ranking.")
+    gr.Markdown("Enter one stop per line like `Union St, 42`, then click **Sort**. "
+                "The sort plays automatically, one step per second. Click **Play Again** to replay it, "
+                "or drag the slider to go to any step. "
+                "Colours: **gray** = list before splitting, **blue** = left half, "
+                "**orange** = right half, **green** = merged (sorted) result.")
 
     input_box = gr.Textbox(label="Stops (one per line)", lines=8, value=random_stops())
-    sort_button = gr.Button("Sort")
-    random_button = gr.Button("Random Stops")
+    with gr.Row():
+        sort_button = gr.Button("Sort", variant="primary")
+        play_button = gr.Button("▶ Play Again")
+        random_button = gr.Button("Random Stops")
 
     answer_box = gr.Textbox(label="Recommendation")
-    steps_box = gr.Textbox(label="Merge Sort Steps and Final Ranking", lines=20)
+    final_chart = gr.HTML()
 
-    sort_button.click(run, inputs=input_box, outputs=[answer_box, steps_box])
+    pages = gr.State([])
+    step_slider = gr.Slider(minimum=1, maximum=1, value=1, step=1, label="Step (drag to move through the sort)")
+    step_view = gr.HTML()
+
+    steps_box = gr.Textbox(label="All steps as text", lines=12)
+
+    # Sort, then automatically animate through every step
+    sort_button.click(run, inputs=input_box,
+                      outputs=[answer_box, steps_box, pages, step_slider, step_view, final_chart]
+                      ).then(play, inputs=pages, outputs=[step_view, step_slider])
+    play_button.click(play, inputs=pages, outputs=[step_view, step_slider])
+    step_slider.change(show_step, inputs=[step_slider, pages], outputs=step_view)
     random_button.click(random_stops, outputs=input_box)
 
 demo.launch(server_name="0.0.0.0", server_port=int(os.environ.get("PORT", 7860)))
