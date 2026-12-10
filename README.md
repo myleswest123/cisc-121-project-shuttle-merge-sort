@@ -15,6 +15,8 @@ Preconditions:
 
 ## Demo video/gif/screenshot of test
 
+Random stops sorted with merge sort. The bars animate through every split and merge, and the final ranking recommendation is shown at the top 
+
 ## Problem Breakdown & Computational Thinking
 
 *Decomposition*
