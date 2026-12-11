@@ -69,7 +69,7 @@ All tests were run on the deployed Render app.
 
 | # | Test | Input | Expected | Actual |
 |---|---|---|---|---|
-| 1 | Normal case | Random Stops (8 stops) | Ranked most → least crowded, animation plays | ✅ King St (53) recommended, all steps shown |
+| 1 | Normal case | Random Stops (8 stops) | Ranked most to least crowded, animation plays | ✅ King St (53) recommended, all steps shown |
 | 2 | Tie (stability) | `Bagot St, 15` / `Albert St, 15` | Bagot St stays first (typed first) | ✅ Bagot St first, so merge sort is stable |
 | 3 | One stop | `Brock St, 42` | No splits/merges, Brock St recommended | ✅ "Only one stop, so it is already sorted" |
 | 4 | Already sorted | `Bagot St, 41` / `Brock St, 36` / `Princess St, 11` | Same order | ✅ 41, 36, 11 |
