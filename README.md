@@ -63,6 +63,8 @@ Random stops sorted with merge sort. The bars animate through every split and me
 
 https://cisc-121-project-shuttle-merge-sort.onrender.com/
 
+Deployed on Render per the instructor's updated instructions. The free tier sleeps when unused, so the first load can take up to a minute.
+
 ## Testing
 
 All tests were run on the deployed Render app.
