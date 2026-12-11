@@ -124,7 +124,7 @@ Note: In test 1, Union St and West Campus were tied at 6, and Union St (entered 
 
 **AI use (Level 4, permitted by the project guidelines):** I used Claude (Anthropic) as a tutor and coding assistant for this project.
 
-**What I wrote myself (with Claude guiding me line by line and correcting my errors):**
+**What I wrote myself (with Claude correcting my errors, but final revision was done by me):**
 - merge and merge_sort: the full merge sort algorithm
 - random_stops
 - Most of read_stops (splitting the input into lines, the loop, skipping blank lines, splitting at the comma, and checking the format). Claude explained .split(), \n and .isdigit(), and helped write the remaining checks and error messages.
