@@ -8,7 +8,7 @@ Merge sort fits because:
 - Its split and merge steps are easy to show one at a time
 
 The user will see:
-- Every split and merge step, along with the final ranking table
+- An animation of every step as colored bar charts. Gray is the list before splitting, blue is the left half, orange is the right half, and green is the merged (sorted) result. Then the final ranking and the recommended stop.
 
 Preconditions:
 - None, the data doesn't need to be sorted first. The app will check that every entry has a valid crowd count and a name, and if not, display an error message
@@ -42,7 +42,7 @@ Random stops sorted with merge sort. The bars animate through every split and me
 - Process: merge sort the stops by crowd count, highest first, recording every split and merge
 - Output: each split/merge step, the final ranking, and the recommended stop for the extra shuttle
 - Data structure: a list of tuples '(stop_name, crowd_count)', where the stop_name is a string and crowd_count is an integer
-- Graphical User Interface (GUI): a text box for inputs, a Sort button, a results table for final ranking, and a text box showing each step
+- * Graphical User Interface (GUI): a text box for input, Sort / Play Again / Random Stops buttons, a recommendation box, colored bar charts for the final ranking and each step, a slider to move through the steps, and a text version of all steps
 
 *Flowchart*
 
