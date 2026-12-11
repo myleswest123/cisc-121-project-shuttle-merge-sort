@@ -1,4 +1,4 @@
-## Merge Sort: Shuttle Stop Crowd Ranking
+# Merge Sort: Shuttle Stop Crowd Ranking
 
 ## Chosen Problem
 Shuttle Stop Crowd Ranking: given a list of campus shuttle stops and how many people are waiting at each, rank the stops from most crowded to least crowded to decide where to send an extra shuttle. 
