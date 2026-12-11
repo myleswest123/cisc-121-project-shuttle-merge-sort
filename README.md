@@ -126,7 +126,7 @@ Note: In test 1, Union St and West Campus were tied at 6, and Union St (entered 
 - merge and merge_sort: the full merge sort algorithm
 - random_stops
 - Most of read_stops (splitting the input into lines, the loop, skipping blank lines, splitting at the comma, and checking the format). Claude explained .split(), \n and .isdigit(), and helped write the remaining checks and error messages.
-- The computational thinking answers (decomposition, pattern recognition, abstraction, algorithm design) and the flowchart (hand-drawn by me)
+- The computational thinking answers (decomposition, pattern recognition, abstraction, algorithm design) and the flowchart (hand-drawn by me, structure/errors fixed using Claude)
 - All testing: I ran every test case on the live app and took the screenshots
 
 **What Claude/AI wrote:**
@@ -135,3 +135,5 @@ Note: In test 1, Union St and West Campus were tied at 6, and Union St (entered 
 - run, and all the visual display code: the bar charts (draw_bars, draw_step, label), the animation (play), and the slider (show_step)
 - The Gradio interface
 - Help with README wording and formatting, Render deployment steps, the testing plan, and fixing a deployment error
+
+**Sources:** CISC 121 lecture slides (merge sort), Gradio documentation, Render deployment instructions from the course.
