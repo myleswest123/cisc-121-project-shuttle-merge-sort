@@ -131,7 +131,7 @@ Note: In test 1, Union St and West Campus were tied at 6, and Union St (entered 
 
 **What Claude/AI wrote:**
 - stops_to_text (I typed and commented it from Claude's version)
-- The step-recording lines (`steps.append`) inside merge and merge_sort
+- The step-recording lines (steps.append) inside merge and merge_sort
 - run, and all the visual display code: the bar charts (draw_bars, draw_step, label), the animation (play), and the slider (show_step)
 - The Gradio interface
 - Help with README wording and formatting, Render deployment steps, the testing plan, and fixing a deployment error
