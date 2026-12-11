@@ -42,7 +42,7 @@ Random stops sorted with merge sort. The bars animate through every split and me
 - Process: merge sort the stops by crowd count, highest first, recording every split and merge
 - Output: each split/merge step, the final ranking, and the recommended stop for the extra shuttle
 - Data structure: a list of tuples '(stop_name, crowd_count)', where the stop_name is a string and crowd_count is an integer
-- * Graphical User Interface (GUI): a text box for input, Sort / Play Again / Random Stops buttons, a recommendation box, colored bar charts for the final ranking and each step, a slider to move through the steps, and a text version of all steps
+- Graphical User Interface (GUI): a text box for input, Sort / Play Again / Random Stops buttons, a recommendation box, colored bar charts for the final ranking and each step, a slider to move through the steps, and a text version of all steps
 
 *Flowchart*
 
