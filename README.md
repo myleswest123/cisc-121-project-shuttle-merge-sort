@@ -53,11 +53,11 @@ Random stops sorted with merge sort. The bars animate through every split and me
 
 1. Install Python 3.
 2. Download or clone this repository.
-3. In a terminal, open the project folder and run: `pip install -r requirements.txt`
-4. Run: `python app.py`
+3. In a terminal, open the project folder and run: pip install -r requirements.txt
+4. Run: python app.py
 5. Open http://localhost:7860 in your browser.
-
-`requirements.txt` contains: `gradio`
+   
+requirements.txt contains: gradio
 
 ## Render Link
 
@@ -117,3 +117,21 @@ Note: In test 1, Union St and West Campus were tied at 6, and Union St (entered 
 ![Test 11](Test%2011%20extra%20spaces%20and%20blank%20lines.png)
 
 ## Author & AI Acknowledgment
+
+**Author:** Myles West, CISC 121, Fall 2026
+
+**AI use (Level 4, permitted by the project guidelines):** I used Claude (Anthropic) as a tutor and coding assistant for this project.
+
+**What I wrote myself (with Claude guiding me line by line and correcting my errors):**
+- merge and merge_sort: the full merge sort algorithm
+- random_stops
+- Most of read_stops (splitting the input into lines, the loop, skipping blank lines, splitting at the comma, and checking the format). Claude explained .split(), \n and .isdigit(), and helped write the remaining checks and error messages.
+- The computational thinking answers (decomposition, pattern recognition, abstraction, algorithm design) and the flowchart (hand-drawn by me)
+- All testing: I ran every test case on the live app and took the screenshots
+
+**What Claude/AI wrote:**
+- stops_to_text (I typed and commented it from Claude's version)
+- The step-recording lines (`steps.append`) inside merge and merge_sort
+- run, and all the visual display code: the bar charts (draw_bars, draw_step, label), the animation (play), and the slider (show_step)
+- The Gradio interface
+- Help with README wording and formatting, Render deployment steps, the testing plan, and fixing a deployment error
